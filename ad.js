@@ -1,0 +1,124 @@
+/* ============================================================
+ *  广告模块（独立版）—— 纯导流卡片，可直接复用到任意项目
+ *  横幅用法：
+ *    <script src="ad.js"></script>
+ *    <div id="ad-top"></div>
+ *    <script>
+ *      Ad.init({ currentSite: 'gpus' });
+ *      document.getElementById('ad-top').appendChild(Ad.slot('leaderboard'));
+ *    </script>
+ * ============================================================ */
+(function (window) {
+  'use strict';
+
+  // 固定的兄弟站点导流列表（跨项目复用，绝对 URL 保证任意项目可跳转）
+  var DEFAULT_SITES = [
+    { id: 'games',     icon: '🎮', title: '小游戏站',   desc: '刀光剑影躲避飞刀，扁平3D质感休闲游戏',   href: 'https://cooden.github.io/admin/games/index.html' },
+    { id: 'school',    icon: '🎓', title: '广东技校分布', desc: '广东技校分布查询，学校信息、专业设置、招生详情', href: 'https://cooden.github.io/school' },
+    { id: 'flower',    icon: '💐', title: '贺卡工坊',   desc: '定制电子贺卡，节日花束、祝福语，为她定制心意', href: 'https://cooden.github.io/flower' },
+    { id: 'usa',       icon: '🗺️', title: '美国文化地图', desc: '50个州文化名片：音乐、美食、地标、人物，可交互地图探索', href: 'https://cooden.github.io/usa' }
+  ];
+
+  var Ad = {
+    config: {
+      currentSite: '',
+      siblingSites: DEFAULT_SITES.slice()
+    }
+  };
+
+  // 注入 CSS
+  function injectCSS() {
+    if (document.getElementById('ad-module-css')) return;
+    var css = [
+      '.ad-container { margin: 32px 0; }',
+      '.ad-slot {',
+      '  display: flex; align-items: center; justify-content: center;',
+      '  padding: 20px;',
+      '}',
+      '.sibling-slot { display: flex; gap: 12px; flex-wrap: wrap; }',
+      '.ad-sidebar .sibling-slot { flex-direction: column; }',
+      '.sibling-card {',
+      '  display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;',
+      '  padding: 14px 16px; background: linear-gradient(135deg,#eef2ff,#f5f3ff);',
+      '  border: 1px solid #e0e7ff; border-radius: 10px; text-decoration: none;',
+      '  color: inherit; transition: all .2s;',
+      '}',
+      '.sibling-card:hover {',
+      '  background: linear-gradient(135deg,#e0e7ff,#ede9fe); border-color: #a5b4fc;',
+      '  transform: translateY(-2px); box-shadow: 0 4px 12px rgba(79,70,229,.15);',
+      '}',
+      '.sibling-icon { font-size: 1.8rem; flex-shrink: 0; }',
+      '.sibling-body { flex: 1; min-width: 0; }',
+      '.sibling-body h4 { margin: 0 0 2px; font-size: .95rem; color: #3730a3; }',
+      '.sibling-body p { margin: 0; font-size: .8rem; color: #64748b; line-height: 1.4; }',
+      '.sibling-arrow { color: #a5b4fc; font-weight: bold; flex-shrink: 0; }',
+      '.ad-rectangle .sibling-card { flex-direction: column; text-align: center; }',
+      '.ad-rectangle .sibling-arrow { margin-top: 6px; }',
+      '@media (max-width: 600px) {',
+      '  .ad-slot { padding: 12px; }',
+      '  .ad-leaderboard .sibling-slot {',
+      '    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory;',
+      '    -webkit-overflow-scrolling: touch; scrollbar-width: none;',
+      '  }',
+      '  .ad-leaderboard .sibling-slot::-webkit-scrollbar { display: none; }',
+      '  .ad-leaderboard .sibling-card { flex: 0 0 85%; scroll-snap-align: start; }',
+      '}'
+    ].join('\n');
+    var style = document.createElement('style');
+    style.id = 'ad-module-css';
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  // 生成广告位（纯兄弟站点导流卡片）
+  function adSlot(type) {
+    var others = Ad.config.siblingSites.filter(function (s) {
+      return s.id !== Ad.config.currentSite;
+    });
+    others.sort(function () { return Math.random() - 0.5; });
+    var count = type === 'leaderboard' ? 1 : (type === 'sidebar' ? 2 : 1);
+    var picks = others.slice(0, count);
+
+    var cards = picks.map(function (s) {
+      var isExternal = /^https?:\/\//i.test(s.href);
+      var attrs = isExternal ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="' + s.href + '" class="sibling-card" data-site="' + s.id + '"' + attrs + '>' +
+               '<span class="sibling-icon">' + s.icon + '</span>' +
+               '<div class="sibling-body">' +
+                 '<h4>' + s.title + '</h4>' +
+                 '<p>' + s.desc + '</p>' +
+               '</div>' +
+               '<span class="sibling-arrow">→</span>' +
+             '</a>';
+    }).join('');
+
+    var wrap = document.createElement('div');
+    wrap.className = 'ad-container';
+    wrap.innerHTML = '<div class="ad-slot ad-' + type + ' sibling-slot">' + cards + '</div>';
+    wrap.addEventListener('click', function (e) {
+      var card = e.target.closest('.sibling-card');
+      if (card && typeof Ad.onSiblingClick === 'function') {
+        Ad.onSiblingClick(card.getAttribute('data-site'));
+      }
+    });
+    return wrap;
+  }
+
+  Ad.init = function (opts) {
+    opts = opts || {};
+    if (opts.currentSite) Ad.config.currentSite = opts.currentSite;
+    if (opts.siblingSites) {
+      var existIds = {};
+      Ad.config.siblingSites.forEach(function (s) { existIds[s.id] = true; });
+      opts.siblingSites.forEach(function (s) {
+        if (!existIds[s.id]) Ad.config.siblingSites.push(s);
+      });
+    }
+    injectCSS();
+  };
+
+  Ad.slot = adSlot;
+  Ad.onSiblingClick = null;
+
+  window.Ad = Ad;
+})(window);
