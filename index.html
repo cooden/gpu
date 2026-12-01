@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-zh="历代最佳显卡" data-en="Best Graphics Cards in History">Best Graphics Cards in History</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 百度流量监测 -->
+    <script>
+        var _hmt = _hmt || [];
+        (function() {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?78a1b20e8469a95c435d81b8d0797706";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+</head>
+<body>
+    <div class="page">
+        <!-- 标题 -->
+        <header class="header">
+            <h1 class="main-title" data-zh="历代最佳显卡" data-en="Best Graphics Cards in History">Best Graphics Cards in History</h1>
+            <div class="header-right">
+                <nav class="nav-links">
+                    <a href="index.html" class="active" data-zh="首页" data-en="Home">Home</a>
+                    <a href="quiz.html" data-zh="问答" data-en="Q&A">Q&A</a>
+                </nav>
+                <button id="langToggle" class="lang-toggle" aria-label="Switch language">
+                    <span class="lang-zh">中</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-en active">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 顶部横幅广告 -->
+        <div id="ad-top"></div>
+
+        <!-- 时间线 -->
+        <main class="timeline" id="timeline">
+            <!-- 由 JS 渲染 -->
+        </main>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+    <script src="ad.js"></script>
+    <script>
+        Ad.init({ currentSite: 'gpus' });
+        var adTop = document.getElementById('ad-top');
+        if (adTop) adTop.appendChild(Ad.slot('leaderboard'));
+    </script>
+</body>
+</html>
