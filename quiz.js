@@ -164,9 +164,9 @@ const ESSAY = [
 ];
 
 // ===== 状态 =====
-// 默认直接出成绩；上次答题记录从 localStorage 恢复
+// 默认先写名字再答题；上次的名字从 localStorage 恢复用于预填
 const STORAGE_KEY = "gpu-quiz-last";
-let stage = "result"; // name | quiz | result
+let stage = "name"; // name | quiz | result
 let playerName = "Player";
 let answers = new Array(QUIZ.length).fill(null);
 let essayAnswers = new Array(ESSAY.length).fill("");
@@ -461,7 +461,7 @@ function render() {
 
 // ===== 初始化 =====
 document.addEventListener("DOMContentLoaded", () => {
-    loadResult(); // 恢复上次成绩，默认直接出成绩
+    loadResult(); // 恢复上次的名字（预填到输入框）
     render();
     refreshBoard(); // 加载排行榜
     // 切换语言时重渲染（保持当前 stage / 名字 / 已选答案）
