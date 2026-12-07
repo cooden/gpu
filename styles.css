@@ -698,8 +698,6 @@ body {
 .mobo-stage {
     position: relative;
     height: clamp(270px, 78vw, 360px);
-    perspective: 1100px;
-    perspective-origin: 50% 42%;
     background:
         radial-gradient(circle at 50% 32%, #1d2a3a 0%, #0e1620 62%, #070b11 100%);
     border-radius: 14px;
@@ -719,7 +717,6 @@ body {
     top: 50%;
     width: min(340px, 84vw);
     height: min(272px, 67vw); /* 老浏览器无 aspect-ratio 时的兜底，实际尺寸由 JS 计算 */
-    transform-style: preserve-3d;
     transform-origin: center center;
     touch-action: none;
 }
@@ -759,8 +756,8 @@ body {
 .mobo-board {
     position: absolute;
     inset: 0;
-    transform-style: preserve-3d;
     border-radius: 10px;
+    overflow: hidden;
     background: linear-gradient(155deg, #12453c 0%, #0c332c 45%, #0a2b26 100%);
     box-shadow:
         0 0 0 2px #1e2b2a,
@@ -774,11 +771,11 @@ body {
     inset: 0;
     border-radius: 10px;
     pointer-events: none;
-    opacity: 0.6;
+    opacity: 0.5;
     background-image:
         repeating-linear-gradient(90deg, rgba(120, 255, 214, 0.10) 0 1px, transparent 1px 16px),
-        repeating-linear-gradient(0deg, rgba(120, 255, 214, 0.07) 0 1px, transparent 1px 20px),
-        radial-gradient(circle at 30% 75%, rgba(255, 214, 102, 0.10), transparent 40%);
+        repeating-linear-gradient(0deg, rgba(120, 255, 214, 0.07) 0 1px, transparent 1px 20px);
+    overflow: hidden;
 }
 
 /* 板厚（背面一层，制造立体厚度） */
