@@ -25,7 +25,7 @@
                 <nav class="nav-links">
                     <a href="index.html" class="active" data-zh="首页" data-en="Home">Home</a>
                     <a href="quiz.html" data-zh="问答" data-en="Q&A">Q&A</a>
-                    <a href="#mobo" data-zh="主板3D" data-en="3D Board">3D Board</a>
+                    <a href="mobo.html" data-zh="主板3D" data-en="3D Board">3D Board</a>
                 </nav>
                 <button id="langToggle" class="lang-toggle" aria-label="Switch language">
                     <span class="lang-zh">中</span>
@@ -38,15 +38,6 @@
         <!-- 顶部横幅广告 -->
         <div id="ad-top"></div>
 
-        <!-- 主板 3D 互动学习 -->
-        <section class="mobo-section" id="mobo">
-            <h2 class="knowledge-title" data-zh="主板 3D 互动学习" data-en="Motherboard 3D Explorer">Motherboard 3D Explorer</h2>
-            <p class="mobo-hint" data-zh="拖动旋转视角 · 点击部件查看说明" data-en="Drag to rotate · Tap a part to learn">Drag to rotate · Tap a part to learn</p>
-            <div class="mobo-stage" id="moboStage"></div>
-            <div class="mobo-chips" id="moboChips"></div>
-            <div class="mobo-info" id="moboInfo"></div>
-        </section>
-
         <!-- 时间线 -->
         <main class="timeline" id="timeline">
             <!-- 由 JS 渲染 -->
@@ -55,7 +46,6 @@
 
     <script src="lang.js"></script>
     <script src="script.js"></script>
-    <script src="mobo.js"></script>
     <script src="ad.js"></script>
     <script>
         Ad.init({ currentSite: 'gpus' });
