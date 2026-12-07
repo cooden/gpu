@@ -21,7 +21,7 @@ const UI = {
     unanswered: { zh: "未作答", en: "No answer" },
     congrats: { zh: "太棒了，硬件大师！", en: "Excellent, hardware master!" },
     good: { zh: "不错，继续加油！", en: "Good job, keep it up!" },
-    ok: { zh: "还需多多了解显卡哦", en: "Time to learn more about GPUs" },
+    ok: { zh: "还需多多了解主板哦", en: "Time to learn more about motherboards" },
     questionOf: { zh: "题", en: "" },
     essayTitle: { zh: "写作大题", en: "Essay Questions" },
     essayPh: { zh: "请在此作答…", en: "Write your answer here…" },
@@ -34,8 +34,8 @@ const UI = {
     boardEmpty: { zh: "还没有成绩，快来抢榜首！", en: "No scores yet — be the first!" },
 };
 
-// ===== 题库（均带配图） =====
-const QUIZ = [
+// ===== 显卡题库（暂时隐藏，代码保留；把 USE_GPU_QUIZ 改为 true 即可恢复）=====
+const GPU_QUIZ = [
     {
         gpu: "8800 GT", img: "images/8800gt.png",
         q: { zh: "8800 GT 的显存容量是？", en: "How much VRAM does the 8800 GT have?" },
@@ -86,8 +86,8 @@ const QUIZ = [
     },
 ];
 
-// ===== 基础知识选择题（无配图，共 56 题）=====
-const BASIC = [
+// ===== 显卡基础知识题（暂时隐藏，代码保留）=====
+const GPU_BASIC = [
     { gpu: "基础概念", q: { zh: "GPU 的中文全称是？", en: "What does GPU stand for?" }, options: ["图形处理器", "中央处理器", "内存控制器", "声卡芯片"], answer: 0 },
     { gpu: "基础概念", q: { zh: "显存的主要作用是？", en: "What is the main role of VRAM?" }, options: ["存储图像与纹理数据", "执行 CPU 计算", "存储操作系统", "连接网络"], answer: 0 },
     { gpu: "单位换算", q: { zh: "1 GB 等于多少 MB？", en: "1 GB equals how many MB?" }, options: ["1024 MB", "1000 MB", "512 MB", "2048 MB"], answer: 0 },
@@ -145,10 +145,101 @@ const BASIC = [
     { gpu: "使用场景", q: { zh: "开启垂直同步的主要作用是？", en: "What is the main purpose of VSync?" }, options: ["防止画面撕裂", "提升显存", "降低分辨率", "增加功耗"], answer: 0 },
     { gpu: "架构技术", q: { zh: "光线追踪主要模拟的是？", en: "Ray tracing mainly simulates?" }, options: ["真实光照与反射", "网络传输", "硬盘读写", "内存分配"], answer: 0 },
 ];
-QUIZ.push(...BASIC);
+// ===== 主板题库（当前启用）=====
+const MOBO_QUIZ = [
+    {
+        gpu: "插槽",
+        q: { zh: "主板上用于安装 CPU 的部件是？", en: "Which part of the motherboard holds the CPU?" },
+        options: ["内存插槽", "PCIe 插槽", "CPU 插槽", "SATA 接口"],
+        answer: 2,
+    },
+    {
+        gpu: "插槽",
+        q: { zh: "内存条应安装在主板的哪种插槽中？", en: "Which slot holds the memory sticks?" },
+        options: ["DIMM 内存插槽", "PCIe 插槽", "M.2 插槽", "24-pin 接口"],
+        answer: 0,
+    },
+    {
+        gpu: "插槽",
+        q: { zh: "显卡通常插在主板的哪种插槽上？", en: "Which slot is a graphics card usually installed in?" },
+        options: ["SATA 接口", "PCIe x16 插槽", "内存插槽", "CPU 插槽"],
+        answer: 1,
+    },
+    {
+        gpu: "供电",
+        q: { zh: "电源连接到主板的主供电接口是？", en: "Which connector feeds the motherboard from the PSU?" },
+        options: ["4-pin", "8-pin EPS", "24-pin ATX", "SATA 供电"],
+        answer: 2,
+    },
+    {
+        gpu: "供电",
+        q: { zh: "专门给 CPU 供电的接口通常叫？", en: "The connector dedicated to CPU power is usually called?" },
+        options: ["24-pin ATX", "8-pin EPS", "PCIe 6-pin", "SATA 电源"],
+        answer: 1,
+    },
+    {
+        gpu: "供电",
+        q: { zh: "VRM（供电模块）的主要作用是？", en: "What does the VRM mainly do?" },
+        options: ["把 12V 转换成 CPU 需要的低压大电流", "存储 BIOS 设置", "管理 USB 接口", "连接硬盘"],
+        answer: 0,
+    },
+    {
+        gpu: "芯片组",
+        q: { zh: "芯片组（PCH）的主要职责是？", en: "What is the chipset (PCH) mainly responsible for?" },
+        options: ["提供显卡算力", "管理 USB、SATA 等外围接口", "给 CPU 散热", "提供内存容量"],
+        answer: 1,
+    },
+    {
+        gpu: "存储",
+        q: { zh: "M.2 插槽主要用于安装？", en: "The M.2 slot is mainly used for?" },
+        options: ["机械硬盘", "固态硬盘（SSD）", "显卡", "内存条"],
+        answer: 1,
+    },
+    {
+        gpu: "存储",
+        q: { zh: "SATA 接口最常见的用途是？", en: "What is the SATA port most commonly used for?" },
+        options: ["连接 2.5 英寸 SSD 或机械硬盘", "连接显示器", "给 CPU 供电", "安装内存"],
+        answer: 0,
+    },
+    {
+        gpu: "电池",
+        q: { zh: "断电后仍能保存 BIOS 设置，靠的是？", en: "What keeps BIOS settings after power is cut?" },
+        options: ["CPU 缓存", "CMOS 电池", "显存", "硬盘分区"],
+        answer: 1,
+    },
+    {
+        gpu: "板型",
+        q: { zh: "ATX 与 Micro-ATX 的主要区别是？", en: "The main difference between ATX and Micro-ATX is?" },
+        options: ["尺寸与扩展插槽数量", "支持的电压", "是否需要散热", "能否装 CPU"],
+        answer: 0,
+    },
+    {
+        gpu: "安装",
+        q: { zh: "只装两条内存时，通常优先插哪些插槽？", en: "With only two memory sticks, which slots should you use first?" },
+        options: ["第 1、2 槽", "第 2、4 槽（组成双通道）", "任意两槽都一样", "第 1、3 槽"],
+        answer: 1,
+    },
+    {
+        gpu: "安装",
+        q: { zh: "主板上的 F_PANEL（前置面板）接口连接的是？", en: "What does the F_PANEL header connect to?" },
+        options: ["显卡风扇", "机箱电源键与指示灯", "硬盘数据线", "网线"],
+        answer: 1,
+    },
+    {
+        gpu: "接口",
+        q: { zh: "主板后置 I/O 接口区通常包含？", en: "The rear I/O panel usually includes?" },
+        options: ["USB、网口、音频接口", "CPU 插槽", "内存插槽", "PCIe 插槽"],
+        answer: 0,
+    },
+];
+
+// 显卡题库总开关：false = 只出主板题（显卡题库保留在代码里）
+const USE_GPU_QUIZ = false;
+const QUIZ = USE_GPU_QUIZ ? GPU_QUIZ.concat(GPU_BASIC) : MOBO_QUIZ;
 
 // ===== 写作大题 =====
-const ESSAY = [
+// 显卡写作题（暂时隐藏，代码保留）
+const GPU_ESSAY = [
     {
         q: {
             zh: "请简述显存容量的大小会如何影响显卡的游戏表现。",
@@ -162,6 +253,24 @@ const ESSAY = [
         },
     },
 ];
+
+// 主板写作题（当前启用）
+const MOBO_ESSAY = [
+    {
+        q: {
+            zh: "请说明主板在整台电脑中主要承担哪些作用。",
+            en: "Describe the main roles a motherboard plays in a computer.",
+        },
+    },
+    {
+        q: {
+            zh: "装机挑选主板时，你会关注哪些方面？请简要说明理由。",
+            en: "When choosing a motherboard, what would you look at? Briefly explain why.",
+        },
+    },
+];
+
+const ESSAY = USE_GPU_QUIZ ? GPU_ESSAY : MOBO_ESSAY;
 
 // ===== 状态 =====
 // 默认先写名字再答题；上次的名字从 localStorage 恢复用于预填
