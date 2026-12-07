@@ -1032,6 +1032,8 @@ body {
     height: 34px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;   /* 作为部件样式伪元素的定位上下文 */
+    overflow: hidden;     /* 防止部件的 ::before/::after 溢出图标 */
 }
 
 .mi-name {
