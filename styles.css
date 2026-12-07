@@ -758,6 +758,16 @@ body {
         radial-gradient(circle at 30% 75%, rgba(255, 214, 102, 0.10), transparent 40%);
 }
 
+/* 板厚（背面一层，制造立体厚度） */
+.mobo-slab {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    transform: translateZ(-7px);
+    background: linear-gradient(180deg, #123b34, #071c19);
+    box-shadow: 0 18px 28px rgba(0, 0, 0, 0.55);
+}
+
 /* 部件 */
 .mobo-part {
     position: absolute;
@@ -774,56 +784,176 @@ body {
 }
 
 .p-io {
-    background: linear-gradient(180deg, #c9d2de, #8e99a8 60%, #6f7a89);
-    border: 1px solid #4c5766;
+    background:
+        repeating-linear-gradient(180deg, #171c24 0 3.6%, #c3ccda 3.6% 5.4%),
+        linear-gradient(90deg, #7f8a99, #ccd5e2 45%, #798492);
+    border: 1px solid #414b58;
 }
 
 .p-vrm {
-    background: repeating-linear-gradient(90deg, #39424f 0 3px, #232a34 3px 5px);
-    border: 1px solid #4a5464;
+    background:
+        repeating-linear-gradient(90deg, #3c4654 0 3.4%, #1e242c 3.4% 5.6%),
+        linear-gradient(180deg, #2c3440, #191e26);
+    border: 1px solid #4b5665;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .p-cpu {
-    background: linear-gradient(150deg, #dfe6f2, #aab5c8 60%, #8b97ab);
-    border: 1px solid #6d7889;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(124, 135, 152, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    background: linear-gradient(150deg, #e6ecf6, #b3bdcf 55%, #8d99ad);
+    border: 1px solid #5f6a79;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.p-cpu::before {
+    content: "";
+    position: absolute;
+    inset: 11%;
+    border: 1px solid rgba(84, 96, 112, 0.8);
+    border-radius: 1px;
+    background:
+        repeating-linear-gradient(90deg, rgba(84, 96, 112, 0.35) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(0deg, rgba(84, 96, 112, 0.35) 0 1px, transparent 1px 4px);
 }
 
 .p-ram {
-    background: linear-gradient(180deg, #39424f, #1c222b);
-    border: 1px solid #4b5563;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    background: linear-gradient(180deg, #5a6572 0 7%, #262d37 7% 93%, #5a6572 93%);
+    border: 1px solid #141920;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 .p-atx {
-    background: repeating-linear-gradient(0deg, #48505e 0 4px, #2b323d 4px 6px);
-    border: 1px solid #5a6572;
+    background: #1b2027;
+    border: 1px solid #3b4450;
+}
+
+.p-atx::before {
+    content: "";
+    position: absolute;
+    inset: 8% 12%;
+    background:
+        repeating-linear-gradient(90deg, #c6a469 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(0deg, #c6a469 0 1px, transparent 1px 4px);
+    opacity: 0.7;
+}
+
+.p-eps {
+    background: #171c23;
+    border: 1px solid #39424f;
+}
+
+.p-eps::before {
+    content: "";
+    position: absolute;
+    inset: 22% 8%;
+    background: repeating-linear-gradient(90deg, #caa96c 0 1px, transparent 1px 4px);
+    opacity: 0.75;
 }
 
 .p-m2 {
-    background: linear-gradient(180deg, #e3b64b, #9a7418);
-    border: 1px solid #7a5c10;
+    background: #232931;
+    border: 1px solid #3d4654;
+}
+
+.p-m2::before {
+    content: "";
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 32%;
+    height: 32%;
+    background: linear-gradient(90deg, #e2b84d, #a8862a);
+    border-radius: 1px;
 }
 
 .p-pcie {
-    background: linear-gradient(180deg, #cfd6e4, #939dae);
-    border: 1px solid #6f7a8b;
+    background: linear-gradient(180deg, #e2e8f2, #a9b3c3 72%, #8b95a6);
+    border: 1px solid #6a7585;
+}
+
+.p-pcie::before {
+    content: "";
+    position: absolute;
+    left: 7%;
+    top: 36%;
+    width: 3px;
+    height: 28%;
+    background: #58616f;
 }
 
 .p-chipset {
-    background: linear-gradient(135deg, #46536a, #242c39 70%);
-    border: 1px solid #58657c;
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 7px),
+        linear-gradient(135deg, #4d5a74, #232a38 70%);
+    border: 1px solid #5a6780;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .p-sata {
-    background: repeating-linear-gradient(90deg, #b3392f 0 4px, #20262f 4px 8px);
-    border: 1px solid #4a5361;
+    background: repeating-linear-gradient(180deg, #b3392f 0 17%, #1f242c 17% 23%);
+    border: 1px solid #3f4753;
 }
 
 .p-cmos {
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f2f5fa, #a9b3c4 70%, #7d8797);
-    border: 1px solid #6d7889;
+    background: radial-gradient(circle at 35% 30%, #f4f7fb, #aab4c5 68%, #7b8696);
+    border: 1px solid #6a7484;
+}
+
+.p-fan {
+    background: #e9edf3;
+    border: 1px solid #9aa4b2;
+}
+
+.p-fan::before {
+    content: "";
+    position: absolute;
+    inset: 22%;
+    background: repeating-linear-gradient(90deg, #2c333d 0 18%, transparent 18% 36%);
+}
+
+.p-fpanel {
+    background: #1c2229;
+    border: 1px solid #3b4450;
+}
+
+.p-fpanel::before {
+    content: "";
+    position: absolute;
+    inset: 26% 6%;
+    background: repeating-linear-gradient(90deg, #c6a469 0 1px, transparent 1px 4px);
+    opacity: 0.7;
+}
+
+.p-audio {
+    background: linear-gradient(150deg, #2d3441, #151a21);
+    border: 1px solid #46505f;
+}
+
+/* 装饰：螺丝孔 / 电容 / 丝印 */
+.d-hole {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #0b1614, #050c0a 62%, #1c2b27);
+    box-shadow: inset 0 0 0 1px rgba(170, 210, 200, 0.28);
+}
+
+.d-cap {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #e6ecf4, #9aa6b8 62%, #5f6a79);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.d-mark {
+    position: absolute;
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: 0.6px;
+    color: rgba(190, 245, 230, 0.55);
+    font-family: ui-monospace, Consolas, monospace;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateZ(1px);
 }
 
 /* 部件标签 */
