@@ -145,7 +145,7 @@ const GPU_BASIC = [
     { gpu: "使用场景", q: { zh: "开启垂直同步的主要作用是？", en: "What is the main purpose of VSync?" }, options: ["防止画面撕裂", "提升显存", "降低分辨率", "增加功耗"], answer: 0 },
     { gpu: "架构技术", q: { zh: "光线追踪主要模拟的是？", en: "Ray tracing mainly simulates?" }, options: ["真实光照与反射", "网络传输", "硬盘读写", "内存分配"], answer: 0 },
 ];
-// ===== 主板题库（当前启用）=====
+// ===== 主板题库（当前启用，题目对应「主板基础」知识点）=====
 const MOBO_QUIZ = [
     {
         gpu: "插槽",
@@ -155,21 +155,9 @@ const MOBO_QUIZ = [
     },
     {
         gpu: "插槽",
-        q: { zh: "内存条应安装在主板的哪种插槽中？", en: "Which slot holds the memory sticks?" },
-        options: ["DIMM 内存插槽", "PCIe 插槽", "M.2 插槽", "24-pin 接口"],
-        answer: 0,
-    },
-    {
-        gpu: "插槽",
         q: { zh: "显卡通常插在主板的哪种插槽上？", en: "Which slot is a graphics card usually installed in?" },
         options: ["SATA 接口", "PCIe x16 插槽", "内存插槽", "CPU 插槽"],
         answer: 1,
-    },
-    {
-        gpu: "供电",
-        q: { zh: "电源连接到主板的主供电接口是？", en: "Which connector feeds the motherboard from the PSU?" },
-        options: ["4-pin", "8-pin EPS", "24-pin ATX", "SATA 供电"],
-        answer: 2,
     },
     {
         gpu: "供电",
@@ -190,46 +178,70 @@ const MOBO_QUIZ = [
         answer: 1,
     },
     {
-        gpu: "存储",
-        q: { zh: "M.2 插槽主要用于安装？", en: "The M.2 slot is mainly used for?" },
-        options: ["机械硬盘", "固态硬盘（SSD）", "显卡", "内存条"],
-        answer: 1,
-    },
-    {
-        gpu: "存储",
-        q: { zh: "SATA 接口最常见的用途是？", en: "What is the SATA port most commonly used for?" },
-        options: ["连接 2.5 英寸 SSD 或机械硬盘", "连接显示器", "给 CPU 供电", "安装内存"],
+        gpu: "IDE",
+        q: { zh: "IDE 接口采用哪种方式传输数据？", en: "How does an IDE interface transfer data?" },
+        options: ["并行传输", "串行传输", "无线传输", "光信号传输"],
         answer: 0,
     },
     {
-        gpu: "电池",
-        q: { zh: "断电后仍能保存 BIOS 设置，靠的是？", en: "What keeps BIOS settings after power is cut?" },
-        options: ["CPU 缓存", "CMOS 电池", "显存", "硬盘分区"],
-        answer: 1,
-    },
-    {
-        gpu: "板型",
-        q: { zh: "ATX 与 Micro-ATX 的主要区别是？", en: "The main difference between ATX and Micro-ATX is?" },
-        options: ["尺寸与扩展插槽数量", "支持的电压", "是否需要散热", "能否装 CPU"],
+        gpu: "IDE",
+        q: { zh: "IDE 接口支持的最高数据传输速率是？", en: "What is the maximum data rate of IDE?" },
+        options: ["133 MB/s", "300 MB/s", "600 MB/s", "6 Gbps"],
         answer: 0,
     },
     {
-        gpu: "安装",
-        q: { zh: "只装两条内存时，通常优先插哪些插槽？", en: "With only two memory sticks, which slots should you use first?" },
-        options: ["第 1、2 槽", "第 2、4 槽（组成双通道）", "任意两槽都一样", "第 1、3 槽"],
-        answer: 1,
-    },
-    {
-        gpu: "安装",
-        q: { zh: "主板上的 F_PANEL（前置面板）接口连接的是？", en: "What does the F_PANEL header connect to?" },
-        options: ["显卡风扇", "机箱电源键与指示灯", "硬盘数据线", "网线"],
-        answer: 1,
-    },
-    {
-        gpu: "接口",
-        q: { zh: "主板后置 I/O 接口区通常包含？", en: "The rear I/O panel usually includes?" },
-        options: ["USB、网口、音频接口", "CPU 插槽", "内存插槽", "PCIe 插槽"],
+        gpu: "IDE",
+        q: { zh: "一根 IDE 数据线有几个端口、能接几个设备？", en: "How many connectors on one IDE cable, and how many devices?" },
+        options: ["3 个端口，可接 2 个设备", "2 个端口，可接 1 个设备", "4 个端口，可接 3 个设备", "2 个端口，可接 2 个设备"],
         answer: 0,
+    },
+    {
+        gpu: "IDE",
+        q: { zh: "关于 IDE 接口，下列说法正确的是？", en: "Which statement about IDE is correct?" },
+        options: ["速度很快，仍是主流", "速度较慢，已趋于淘汰，主板上一般只保留一个备用", "不需要数据线", "支持热插拔"],
+        answer: 1,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "SATA 接口采用哪种方式传输数据？", en: "How does a SATA interface transfer data?" },
+        options: ["并行传输", "串行传输", "光传输", "无线传输"],
+        answer: 1,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "SATA 3.0 的传输速率是？", en: "What is the transfer rate of SATA 3.0?" },
+        options: ["150 MB/s", "300 MB/s", "6 Gbps（约 600 MB/s）", "133 MB/s"],
+        answer: 2,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "下列哪项不是 SATA 相比 IDE 的优点？", en: "Which is NOT an advantage of SATA over IDE?" },
+        options: ["线体较窄，节省机箱空间", "支持热插拔", "传输速率更高", "单根线可接 2 个设备"],
+        answer: 3,
+    },
+    {
+        gpu: "M.2",
+        q: { zh: "M.2 接口是由哪家公司推出的、用来取代什么接口？", en: "Who introduced M.2, and which interface did it replace?" },
+        options: ["Intel 推出，取代 mSATA", "AMD 推出，取代 SATA", "NVIDIA 推出，取代 IDE", "三星推出，取代 USB"],
+        answer: 0,
+    },
+    {
+        gpu: "M.2",
+        q: { zh: "M.2 固态硬盘通常使用哪种通道和协议？", en: "Which lane and protocol does an M.2 SSD usually use?" },
+        options: ["SATA 通道 + AHCI 协议", "PCIe 通道 + NVMe 协议", "USB 通道 + UASP 协议", "IDE 通道 + ATA 协议"],
+        answer: 1,
+    },
+    {
+        gpu: "M.2",
+        q: { zh: "NVMe 协议的主要特点是？", en: "What are the main features of the NVMe protocol?" },
+        options: ["专为 SSD 设计，高性能、低延迟", "专为机械硬盘设计", "只支持 IDE 接口", "不支持 PCIe"],
+        answer: 0,
+    },
+    {
+        gpu: "M.2",
+        q: { zh: "M.2 接口的主要不足是？", en: "What is the main downside of M.2?" },
+        options: ["速度太慢", "发热量较高，过热可能降速", "不支持 NVMe", "线材太宽"],
+        answer: 1,
     },
 ];
 
@@ -258,14 +270,14 @@ const GPU_ESSAY = [
 const MOBO_ESSAY = [
     {
         q: {
-            zh: "请说明主板在整台电脑中主要承担哪些作用。",
-            en: "Describe the main roles a motherboard plays in a computer.",
+            zh: "请比较 IDE、SATA 与 M.2 三种存储接口的传输方式、速率与优缺点。",
+            en: "Compare IDE, SATA and M.2 storage interfaces: transfer mode, speed, pros and cons.",
         },
     },
     {
         q: {
-            zh: "装机挑选主板时，你会关注哪些方面？请简要说明理由。",
-            en: "When choosing a motherboard, what would you look at? Briefly explain why.",
+            zh: "请说明主板在整台电脑中主要承担哪些作用。",
+            en: "Describe the main roles a motherboard plays in a computer.",
         },
     },
 ];
