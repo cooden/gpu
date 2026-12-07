@@ -166,6 +166,14 @@
     world.appendChild(board);
     stage.appendChild(world);
 
+    // 缩放按钮（手机友好，避免捏合手势与页面缩放冲突）
+    var zoomBox = document.createElement("div");
+    zoomBox.className = "mobo-zoom";
+    zoomBox.innerHTML =
+        '<button type="button" data-z="in" aria-label="Zoom in">＋</button>' +
+        '<button type="button" data-z="out" aria-label="Zoom out">－</button>';
+    stage.appendChild(zoomBox);
+
     // ===== 文本 =====
     function isEn() { return window.currentLang === "en"; }
     function pick(p) { return isEn() ? { n: p.en, d: p.de } : { n: p.zh, d: p.dz }; }
@@ -217,64 +225,126 @@
         paintInfo();
     }
 
-    // ===== 旋转与拖动 =====
-    var pitch = 56, yaw = -14, basePitch = 56, baseYaw = -14;
+    // ===== 尺寸自适应 / 旋转 / 拖动 =====
+    var isTouch = ("ontouchstart" in window) ||
+        (window.matchMedia && window.matchMedia("(hover: none)").matches);
+    var zoom = 1;
+    var pitch = isTouch ? 42 : 56;
+    var yaw = isTouch ? -8 : -14;
+    var basePitch = pitch, baseYaw = yaw;
+    var yawStep = 0.5, pitchStep = 0.3;
     var dragging = false, startX = 0, startY = 0, moved = 0, lastInteract = Date.now();
 
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
     function apply() {
         world.style.transform =
-            "translate(-50%, -50%) rotateX(" + pitch.toFixed(2) + "deg) rotateZ(" + yaw.toFixed(2) + "deg)";
+            "translate(-50%, -50%) rotateX(" + pitch.toFixed(2) + "deg)" +
+            " rotateZ(" + yaw.toFixed(2) + "deg) scale(" + zoom.toFixed(3) + ")";
     }
-    apply();
 
-    stage.addEventListener("pointerdown", function (e) {
+    // 按舞台实际尺寸计算主板大小，不依赖 aspect-ratio（老移动端不支持）
+    function layout() {
+        var r = stage.getBoundingClientRect();
+        if (!r.width) return;
+        var w = Math.round(Math.min(r.width * 0.94, r.height * 1.55));
+        if (w < 160) w = Math.round(Math.min(320, r.width * 0.94));
+        world.style.width = w + "px";
+        world.style.height = Math.round(w * 0.8) + "px";
+        // 拖动灵敏度随舞台尺寸归一：拖满宽度约转 180°
+        yawStep = 180 / Math.max(r.width, 240);
+        pitchStep = 90 / Math.max(r.height, 200);
+        apply();
+    }
+
+    function onDown(x, y) {
         dragging = true;
         moved = 0;
-        startX = e.clientX;
-        startY = e.clientY;
+        startX = x;
+        startY = y;
         basePitch = pitch;
         baseYaw = yaw;
         lastInteract = Date.now();
         stage.classList.add("is-dragging");
-        if (stage.setPointerCapture) {
-            try { stage.setPointerCapture(e.pointerId); } catch (err) {}
-        }
-    });
+    }
 
-    stage.addEventListener("pointermove", function (e) {
+    function onMove(x, y) {
         if (!dragging) return;
-        var dx = e.clientX - startX;
-        var dy = e.clientY - startY;
+        var dx = x - startX;
+        var dy = y - startY;
         moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
-        yaw = baseYaw + dx * 0.4;
-        pitch = clamp(basePitch - dy * 0.3, 24, 76);
+        yaw = baseYaw + dx * yawStep;
+        pitch = clamp(basePitch - dy * pitchStep, 18, 74);
         lastInteract = Date.now();
         apply();
-    });
+    }
 
-    function endDrag(e) {
+    function onUp(x, y) {
         if (!dragging) return;
         dragging = false;
         stage.classList.remove("is-dragging");
         lastInteract = Date.now();
-        if (moved < 10) {
-            var el = document.elementFromPoint(e.clientX, e.clientY);
+        if (moved < 12) {
+            var el = document.elementFromPoint(x, y);
             var part = el && el.closest ? el.closest(".mobo-part") : null;
             if (part) select(part.getAttribute("data-part"));
         }
     }
-    stage.addEventListener("pointerup", endDrag);
-    stage.addEventListener("pointercancel", endDrag);
 
-    // 空闲时缓慢自转
+    if (window.PointerEvent) {
+        stage.addEventListener("pointerdown", function (e) {
+            if (e.target.closest && e.target.closest(".mobo-zoom")) return;
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            onDown(e.clientX, e.clientY);
+            try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        stage.addEventListener("pointermove", function (e) {
+            if (!dragging) return;
+            if (e.cancelable) e.preventDefault();
+            onMove(e.clientX, e.clientY);
+        }, { passive: false });
+        stage.addEventListener("pointerup", function (e) { onUp(e.clientX, e.clientY); });
+        stage.addEventListener("pointercancel", function () {
+            dragging = false;
+            stage.classList.remove("is-dragging");
+        });
+    } else {
+        // 老浏览器（无 PointerEvent）走触摸事件
+        stage.addEventListener("touchstart", function (e) {
+            if (e.target.closest && e.target.closest(".mobo-zoom")) return;
+            var t = e.touches[0];
+            onDown(t.clientX, t.clientY);
+        }, { passive: true });
+        stage.addEventListener("touchmove", function (e) {
+            if (!dragging) return;
+            if (e.cancelable) e.preventDefault();
+            var t = e.touches[0];
+            onMove(t.clientX, t.clientY);
+        }, { passive: false });
+        stage.addEventListener("touchend", function (e) {
+            var t = e.changedTouches[0];
+            onUp(t.clientX, t.clientY);
+        });
+        stage.addEventListener("touchcancel", function () {
+            dragging = false;
+            stage.classList.remove("is-dragging");
+        });
+    }
+
+    zoomBox.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-z]") : null;
+        if (!btn) return;
+        zoom = clamp(zoom + (btn.getAttribute("data-z") === "in" ? 0.15 : -0.15), 0.7, 1.8);
+        apply();
+    });
+
+    // 空闲时缓慢自转（触屏设备关闭，避免"自己乱动"）
     var lastT = 0;
     function tick(t) {
         if (!lastT) lastT = t;
         var dt = t - lastT;
         lastT = t;
-        if (!dragging && Date.now() - lastInteract > 2600) {
+        if (!isTouch && !dragging && Date.now() - lastInteract > 2600) {
             yaw += dt * 0.012;
             apply();
         }
@@ -282,12 +352,20 @@
     }
     requestAnimationFrame(tick);
 
+    // 尺寸变化重新布局（旋转屏幕、地址栏收起等）
+    window.addEventListener("resize", layout);
+    window.addEventListener("orientationchange", function () { setTimeout(layout, 150); });
+    if (window.ResizeObserver) {
+        new ResizeObserver(layout).observe(stage);
+    }
+
     // 语言切换时刷新文案
     document.addEventListener("langchange", function () {
         paintChips();
         paintInfo();
     });
 
+    layout();
     paintActive();
     paintChips();
     paintInfo();
