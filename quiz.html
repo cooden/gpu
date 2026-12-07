@@ -23,8 +23,8 @@
             <div class="header-right">
                 <nav class="nav-links">
                     <a href="index.html" data-zh="首页" data-en="Home">Home</a>
-                    <a href="quiz.html" class="active" data-zh="问答" data-en="Q&A">Q&A</a>
-                    <a href="mobo.html" data-zh="主板3D" data-en="3D Board">3D Board</a>
+                    <a href="quiz.html" id="navQuiz" class="active" data-zh="问答" data-en="Q&A">Q&A</a>
+                    <a href="quiz.html#mobo" id="navMobo" data-zh="主板3D" data-en="3D Board">3D Board</a>
                 </nav>
                 <button id="langToggle" class="lang-toggle" aria-label="Switch language">
                     <span class="lang-zh">中</span>
@@ -38,50 +38,97 @@
         <div id="ad-top"></div>
 
         <main>
-            <section class="quiz-knowledge" id="quizKnowledge">
-                <h2 class="knowledge-title" data-zh="基础知识" data-en="Basic Knowledge">Basic Knowledge</h2>
-                <!-- 显卡基础知识（暂时隐藏，代码保留，需要时恢复即可）
-                <div class="knowledge-block">
-                    <h3 class="knowledge-h" data-zh="显卡（GPU）是什么" data-en="What is a GPU">What is a GPU</h3>
-                    <p data-zh="显卡（GPU，图形处理器）是电脑里负责画图、渲染游戏画面和视频的硬件。" data-en="The GPU (Graphics Processing Unit) is the hardware that draws images, renders game visuals, and plays video.">The GPU is the hardware that renders images.</p>
-                    <p data-zh="显卡性能越强，游戏画面越流畅，做图、剪视频也越快。" data-en="A more powerful GPU gives smoother gameplay and faster graphics and video editing.">A stronger GPU means smoother visuals.</p>
-                    <p data-zh="衡量显卡的常见指标：架构、显存容量、功耗。" data-en="Common GPU specs: architecture, VRAM size, and power consumption.">Common specs: architecture, VRAM, power.</p>
-                </div>
-                <div class="knowledge-block">
-                    <h3 class="knowledge-h" data-zh="显存（内存）是什么" data-en="What is VRAM">What is VRAM</h3>
-                    <p data-zh="显存（VRAM）是显卡自带的专用内存，用来存放画面、纹理等数据。" data-en="VRAM is the graphics card's own dedicated memory, used to store images and textures.">VRAM stores images and textures.</p>
-                    <p data-zh="显存越大，越能支撑高分辨率和大型游戏；常见显存：8GB、12GB、16GB、24GB。" data-en="More VRAM supports higher resolutions and bigger games; common sizes: 8GB, 12GB, 16GB, 24GB.">More VRAM supports higher resolutions.</p>
-                </div>
-                -->
-                <div class="knowledge-block">
-                    <h3 class="knowledge-h" data-zh="主板是什么" data-en="What is a motherboard">What is a motherboard</h3>
-                    <p data-zh="主板是电脑的骨架，把 CPU、内存、显卡、硬盘等部件连接起来并让它们互相通信。" data-en="The motherboard is the skeleton of a PC: it connects the CPU, memory, graphics card and drives, and lets them communicate.">The motherboard connects all components.</p>
-                    <p data-zh="板型（ATX、Micro-ATX、Mini-ITX）决定主板尺寸、插槽数量和适配的机箱。" data-en="The form factor (ATX, Micro-ATX, Mini-ITX) decides size, slot count and case compatibility.">The form factor decides size and slots.</p>
-                </div>
-                <div class="knowledge-block">
-                    <h3 class="knowledge-h" data-zh="插槽与接口" data-en="Sockets and ports">Sockets and ports</h3>
-                    <p data-zh="CPU 插槽装处理器，内存插槽装内存条，PCIe 插槽装显卡等扩展卡，M.2 与 SATA 接硬盘。" data-en="The CPU socket holds the processor, DIMM slots hold memory, PCIe slots hold expansion cards, and M.2/SATA connect drives.">Each slot has its own job.</p>
-                    <p data-zh="芯片组（PCH）是主板的交通枢纽，负责管理 USB、SATA、网卡等外围设备。" data-en="The chipset (PCH) is the traffic hub that manages USB, SATA and other peripherals.">The chipset manages peripherals.</p>
-                </div>
-                <div class="knowledge-block">
-                    <h3 class="knowledge-h" data-zh="供电与散热" data-en="Power and cooling">Power and cooling</h3>
-                    <p data-zh="24-pin 接口给主板供电，8-pin EPS 接口给 CPU 供电；VRM 把 12V 降压成 CPU 需要的低电压大电流。" data-en="The 24-pin connector powers the board, the 8-pin EPS feeds the CPU, and the VRM steps 12V down to the low voltage the CPU needs.">24-pin, 8-pin EPS and the VRM deliver power.</p>
-                    <p data-zh="VRM 与芯片组上的散热片负责降温，温度过高会导致降频甚至死机。" data-en="Heatsinks over the VRM and chipset keep them cool; overheating causes throttling or crashes.">Heatsinks keep things cool.</p>
-                </div>
-            </section>
+            <!-- ===== 问答视图（只有题目，不放基础知识）===== -->
             <div class="quiz-wrap" id="quizWrap">
                 <!-- 由 quiz.js 渲染 -->
             </div>
+
+            <!-- ===== 主板 3D 视图（同一页面内切换）===== -->
+            <section id="moboView" hidden>
+                <section class="mobo-section" id="mobo">
+                    <p class="mobo-hint" data-zh="拖动旋转视角 · 点击部件查看说明" data-en="Drag to rotate · Tap a part to learn">Drag to rotate · Tap a part to learn</p>
+                    <div class="mobo-stage" id="moboStage"></div>
+                    <div class="mobo-chips" id="moboChips"></div>
+                    <div class="mobo-info" id="moboInfo"></div>
+                </section>
+
+                <section class="quiz-knowledge">
+                    <h2 class="knowledge-title" data-zh="主板基础" data-en="Motherboard Basics">Motherboard Basics</h2>
+                    <div class="knowledge-block">
+                        <h3 class="knowledge-h" data-zh="主板是什么" data-en="What is a motherboard">What is a motherboard</h3>
+                        <p data-zh="主板是电脑的骨架，把 CPU、内存、显卡、硬盘等部件连接起来并让它们互相通信。" data-en="The motherboard is the skeleton of a PC: it connects the CPU, memory, graphics card and drives, and lets them communicate.">The motherboard connects all components.</p>
+                        <p data-zh="板型（ATX、Micro-ATX、Mini-ITX）决定主板尺寸、插槽数量和适配的机箱。" data-en="The form factor (ATX, Micro-ATX, Mini-ITX) decides size, slot count and case compatibility.">The form factor decides size and slots.</p>
+                    </div>
+                    <div class="knowledge-block">
+                        <h3 class="knowledge-h" data-zh="插槽与供电" data-en="Sockets and power">Sockets and power</h3>
+                        <p data-zh="CPU 插槽装处理器，内存插槽装内存条，PCIe 插槽装显卡等扩展卡。" data-en="The CPU socket holds the processor, DIMM slots hold memory, and PCIe slots hold expansion cards.">Each slot has its own job.</p>
+                        <p data-zh="24-pin 接口给主板供电，8-pin EPS 接口给 CPU 供电；VRM 把 12V 降压成 CPU 需要的低电压大电流。" data-en="The 24-pin connector powers the board, the 8-pin EPS feeds the CPU, and the VRM steps 12V down to the low voltage the CPU needs.">24-pin, 8-pin EPS and the VRM deliver power.</p>
+                    </div>
+                    <div class="knowledge-block">
+                        <h3 class="knowledge-h" data-zh="存储接口：IDE" data-en="Storage: IDE">Storage: IDE</h3>
+                        <p data-zh="IDE 接口采用并行方式传输数据，最高数据传输速率为 133MB/s。由于速度较慢，已趋于淘汰，现在的主板一般只保留一个 IDE 接口作备用。" data-en="IDE transfers data in parallel, with a maximum rate of 133MB/s. It is being phased out, so modern boards usually keep only one IDE port as a fallback.">IDE is parallel, up to 133MB/s.</p>
+                        <p data-zh="IDE 通过 IDE 数据线连接硬盘或光驱。每根数据线有 3 个端口：1 个接主板，另外 2 个各接一个设备，所以每个 IDE 接口可同时连接 2 个设备。" data-en="Each IDE cable has 3 connectors: one to the board and two for devices, so one IDE port can host two devices.">One IDE port supports two devices.</p>
+                    </div>
+                    <div class="knowledge-block">
+                        <h3 class="knowledge-h" data-zh="存储接口：SATA" data-en="Storage: SATA">Storage: SATA</h3>
+                        <p data-zh="SATA 采用串行方式传输，速率比 IDE 高：SATA 1.0 为 150MB/s，SATA 2.0 为 300MB/s，SATA 3.0 达到 6Gbps（即 600MB/s）。" data-en="SATA is serial and faster than IDE: SATA 1.0 runs at 150MB/s, SATA 2.0 at 300MB/s, and SATA 3.0 at 6Gbps (600MB/s).">SATA 1.0/2.0/3.0: 150/300/600MB/s.</p>
+                        <p data-zh="SATA 线比 IDE 数据线窄很多，占用机箱空间更少，有利于散热；同时结构简单、支持热插拔，目前已基本取代 IDE 接口。" data-en="SATA cables are much narrower than IDE ribbons, saving case space and helping airflow; SATA also supports hot-swap, so it has largely replaced IDE.">Slim cables, better airflow, hot-swap.</p>
+                    </div>
+                    <div class="knowledge-block">
+                        <h3 class="knowledge-h" data-zh="存储接口：M.2" data-en="Storage: M.2">Storage: M.2</h3>
+                        <p data-zh="M.2 是 Intel 推出的新接口方案，用来取代 mSATA，无论尺寸还是传输性能都远胜 mSATA，并且可以兼容多种通信协议。" data-en="M.2 is Intel's newer interface that replaced mSATA, far better in both size and speed, and compatible with several protocols.">M.2 replaces mSATA.</p>
+                        <p data-zh="M.2 使用 PCIe 通道传输数据，支持 NVMe 协议。NVMe 专为 SSD 设计，具备高性能、低延迟的特点。" data-en="M.2 uses PCIe lanes and supports NVMe, a protocol designed for SSDs with high performance and low latency.">M.2 uses PCIe + NVMe.</p>
+                        <p data-zh="M.2 的不足是发热量较高，温度过高时可能降低传输速率；选购时可以选择带 M.2 散热片的主板。" data-en="The downside is heat: high temperatures can slow the drive, so boards with an M.2 heatsink are a good choice.">High heat, so pick a board with a heatsink.</p>
+                    </div>
+                </section>
+            </section>
         </main>
     </div>
 
     <script src="lang.js"></script>
     <script src="quiz.js"></script>
+    <script src="mobo.js"></script>
     <script src="ad.js"></script>
     <script>
         Ad.init({ currentSite: 'gpus' });
         var adTop = document.getElementById('ad-top');
         if (adTop) adTop.appendChild(Ad.slot('leaderboard'));
+
+        // 同一页面内切换「问答 / 主板3D」两个视图（不新建页面）
+        (function () {
+            var quizWrap = document.getElementById('quizWrap');
+            var moboView = document.getElementById('moboView');
+            var navQuiz = document.getElementById('navQuiz');
+            var navMobo = document.getElementById('navMobo');
+            var title = document.querySelector('.main-title');
+
+            function sync() {
+                var isMobo = location.hash === '#mobo';
+                quizWrap.hidden = isMobo;
+                moboView.hidden = !isMobo;
+                navQuiz.classList.toggle('active', !isMobo);
+                navMobo.classList.toggle('active', isMobo);
+
+                var zh = isMobo ? '主板 3D' : '问答';
+                var en = isMobo ? 'Motherboard 3D' : 'Q&A';
+                title.setAttribute('data-zh', zh);
+                title.setAttribute('data-en', en);
+                title.textContent = window.currentLang === 'zh' ? zh : en;
+                document.title = window.currentLang === 'zh' ? zh : en;
+
+                // 切到 3D 视图后重新计算主板尺寸（隐藏时尺寸为 0）
+                if (isMobo) window.dispatchEvent(new Event('resize'));
+            }
+
+            window.addEventListener('hashchange', sync);
+            document.addEventListener('DOMContentLoaded', sync);
+            document.addEventListener('langchange', function () {
+                var isMobo = location.hash === '#mobo';
+                title.textContent = window.currentLang === 'zh'
+                    ? (isMobo ? '主板 3D' : '问答')
+                    : (isMobo ? 'Motherboard 3D' : 'Q&A');
+            });
+        })();
     </script>
 </body>
 </html>
