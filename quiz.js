@@ -243,6 +243,72 @@ const MOBO_QUIZ = [
         options: ["速度太慢", "发热量较高，过热可能降速", "不支持 NVMe", "线材太宽"],
         answer: 1,
     },
+    {
+        gpu: "IDE",
+        q: { zh: "IDE 接口通过什么线与硬盘或光驱连接？", en: "What cable connects an IDE port to a drive?" },
+        options: ["IDE 数据线", "SATA 数据线", "USB 线", "网线"],
+        answer: 0,
+    },
+    {
+        gpu: "IDE",
+        q: { zh: "IDE 数据线的 3 个端口中，除了接主板的那一个，另外两个用来？", en: "Besides the board connector, what are the other two connectors of an IDE cable for?" },
+        options: ["各连接一个设备", "都接电源", "串联第三块硬盘", "接显示器"],
+        answer: 0,
+    },
+    {
+        gpu: "IDE",
+        q: { zh: "为什么现在的主板一般只保留一个 IDE 接口？", en: "Why do modern boards usually keep only one IDE port?" },
+        options: ["接口太贵", "速度较慢已趋于淘汰，只作备用", "IDE 设备太多", "主板没有空间"],
+        answer: 1,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "SATA 1.0 的传输速率是？", en: "What is the transfer rate of SATA 1.0?" },
+        options: ["133 MB/s", "150 MB/s", "300 MB/s", "600 MB/s"],
+        answer: 1,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "SATA 2.0 的传输速率是？", en: "What is the transfer rate of SATA 2.0?" },
+        options: ["150 MB/s", "300 MB/s", "600 MB/s", "6 MB/s"],
+        answer: 1,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "SATA 3.0 的 6Gbps 大约相当于多少 MB/s？", en: "SATA 3.0's 6Gbps is about how many MB/s?" },
+        options: ["60 MB/s", "150 MB/s", "600 MB/s", "6000 MB/s"],
+        answer: 2,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "SATA 线有利于机箱散热的原因是？", en: "Why do SATA cables help case airflow?" },
+        options: ["线体较窄，占用机箱空间少", "线体可以发光", "不需要插线", "线体是金属的"],
+        answer: 0,
+    },
+    {
+        gpu: "SATA",
+        q: { zh: "下列哪项是 SATA 接口的特点？", en: "Which is a feature of SATA?" },
+        options: ["结构简单、支持热插拔", "必须关机才能插拔", "使用并行传输", "单线可接两个设备"],
+        answer: 0,
+    },
+    {
+        gpu: "M.2",
+        q: { zh: "与 mSATA 相比，M.2 的优势是？", en: "Compared with mSATA, what are M.2's advantages?" },
+        options: ["规格尺寸更小、传输性能更强", "只支持机械硬盘", "不需要主板插槽", "只能用于笔记本"],
+        answer: 0,
+    },
+    {
+        gpu: "M.2",
+        q: { zh: "M.2 接口在传输数据时使用哪种通道？", en: "Which lane does an M.2 interface use for data transfer?" },
+        options: ["PCI-E 通道", "USB 通道", "IDE 通道", "网线通道"],
+        answer: 0,
+    },
+    {
+        gpu: "M.2",
+        q: { zh: "担心 M.2 固态硬盘过热，选购主板时应该？", en: "To avoid M.2 SSD overheating, you should choose a board with?" },
+        options: ["更多 USB 接口", "带 M.2 散热片的主板", "更大的内存插槽", "更多 SATA 接口"],
+        answer: 1,
+    },
 ];
 
 // 显卡题库总开关：false = 只出主板题（显卡题库保留在代码里）
