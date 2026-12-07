@@ -671,3 +671,234 @@ body {
 .board-score { font-weight: 800; color: var(--title-color); }
 .board-score small { font-weight: 600; color: var(--desc-color); font-size: 0.75rem; }
 .board-empty { text-align: center; padding: 20px; color: var(--desc-color); font-size: 0.9rem; border: 1px dashed var(--divider); border-radius: 10px; }
+
+/* ===== 主板 3D 互动学习 ===== */
+.mobo-section {
+    max-width: 720px;
+    margin: 0 auto 24px;
+    background: #fff;
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    padding: 20px 18px 16px;
+    box-shadow: 0 4px 24px rgba(32, 64, 128, 0.06);
+    scroll-margin-top: 16px;
+}
+
+.mobo-section .knowledge-title { margin-bottom: 4px; }
+
+.mobo-hint {
+    font-size: 0.8rem;
+    color: var(--desc-color);
+    margin-bottom: 12px;
+}
+
+/* 3D 舞台 */
+.mobo-stage {
+    position: relative;
+    height: clamp(270px, 78vw, 360px);
+    perspective: 1100px;
+    perspective-origin: 50% 42%;
+    background: radial-gradient(circle at 50% 32%, #1d2a3a 0%, #0e1620 62%, #070b11 100%);
+    border-radius: 14px;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobo-stage.is-dragging { cursor: grabbing; }
+
+.mobo-stage::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background-image:
+        linear-gradient(rgba(120, 170, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 170, 255, 0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+    transform: perspective(420px) rotateX(58deg) scale(1.5);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.mobo-world {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(340px, 84vw);
+    aspect-ratio: 5 / 4;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.mobo-board {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    border-radius: 10px;
+    background: linear-gradient(155deg, #12453c 0%, #0c332c 45%, #0a2b26 100%);
+    box-shadow:
+        0 0 0 2px #1e2b2a,
+        0 26px 40px rgba(0, 0, 0, 0.55),
+        inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.mobo-board::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    pointer-events: none;
+    opacity: 0.6;
+    background-image:
+        repeating-linear-gradient(90deg, rgba(120, 255, 214, 0.10) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(0deg, rgba(120, 255, 214, 0.07) 0 1px, transparent 1px 20px),
+        radial-gradient(circle at 30% 75%, rgba(255, 214, 102, 0.10), transparent 40%);
+}
+
+/* 部件 */
+.mobo-part {
+    position: absolute;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.mobo-part.active {
+    box-shadow: 0 0 0 2px #7dd3fc, 0 0 16px rgba(125, 211, 252, 0.85);
+    filter: brightness(1.18);
+    z-index: 2;
+}
+
+.p-io {
+    background: linear-gradient(180deg, #c9d2de, #8e99a8 60%, #6f7a89);
+    border: 1px solid #4c5766;
+}
+
+.p-vrm {
+    background: repeating-linear-gradient(90deg, #39424f 0 3px, #232a34 3px 5px);
+    border: 1px solid #4a5464;
+}
+
+.p-cpu {
+    background: linear-gradient(150deg, #dfe6f2, #aab5c8 60%, #8b97ab);
+    border: 1px solid #6d7889;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(124, 135, 152, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.p-ram {
+    background: linear-gradient(180deg, #39424f, #1c222b);
+    border: 1px solid #4b5563;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.p-atx {
+    background: repeating-linear-gradient(0deg, #48505e 0 4px, #2b323d 4px 6px);
+    border: 1px solid #5a6572;
+}
+
+.p-m2 {
+    background: linear-gradient(180deg, #e3b64b, #9a7418);
+    border: 1px solid #7a5c10;
+}
+
+.p-pcie {
+    background: linear-gradient(180deg, #cfd6e4, #939dae);
+    border: 1px solid #6f7a8b;
+}
+
+.p-chipset {
+    background: linear-gradient(135deg, #46536a, #242c39 70%);
+    border: 1px solid #58657c;
+}
+
+.p-sata {
+    background: repeating-linear-gradient(90deg, #b3392f 0 4px, #20262f 4px 8px);
+    border: 1px solid #4a5361;
+}
+
+.p-cmos {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f2f5fa, #a9b3c4 70%, #7d8797);
+    border: 1px solid #6d7889;
+}
+
+/* 部件标签 */
+.mobo-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 2px 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mobo-chips::-webkit-scrollbar { display: none; }
+
+.mobo-chip {
+    flex: 0 0 auto;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid #dbe3ee;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.mobo-chip:hover {
+    border-color: #93b4e6;
+    color: var(--title-color);
+}
+
+.mobo-chip.active {
+    background: var(--title-color);
+    border-color: var(--title-color);
+    color: #fff;
+}
+
+/* 说明面板 */
+.mobo-info {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 12px;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    min-height: 86px;
+}
+
+.mi-dot {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.mi-name {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--title-color);
+    margin-bottom: 4px;
+}
+
+.mi-desc {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+@media (max-width: 600px) {
+    .mobo-section { padding: 16px 12px 14px; }
+    .mobo-stage { height: clamp(250px, 84vw, 320px); }
+    .mi-dot { flex-basis: 28px; width: 28px; height: 28px; }
+}
