@@ -125,14 +125,9 @@
     var info = document.getElementById("moboInfo");
     var byId = {};
 
-    // ===== 构建 3D 场景 =====
+    // ===== 构建场景（纯 2D 等距投影：rotateZ + 纵向压缩，规避手机 3D 合成异常）=====
     var world = document.createElement("div");
     world.className = "mobo-world";
-
-    // 板厚（背面一层）
-    var slab = document.createElement("div");
-    slab.className = "mobo-slab";
-    world.appendChild(slab);
 
     var board = document.createElement("div");
     board.className = "mobo-board";
@@ -147,7 +142,6 @@
             el.style.top = r[1] + "%";
             el.style.width = r[2] + "%";
             el.style.height = r[3] + "%";
-            el.style.transform = "translateZ(" + p.z + "px)";
             board.appendChild(el);
         });
     });
@@ -238,9 +232,11 @@
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
     function apply() {
+        // pitch 越大越"趴下"，用纵向压缩模拟等距视角
+        var squash = Math.max(0.28, Math.cos(pitch * Math.PI / 180));
         world.style.transform =
-            "translate(-50%, -50%) rotateX(" + pitch.toFixed(2) + "deg)" +
-            " rotateZ(" + yaw.toFixed(2) + "deg) scale(" + zoom.toFixed(3) + ")";
+            "translate(-50%, -50%) rotateZ(" + yaw.toFixed(2) + "deg)" +
+            " scale(" + zoom.toFixed(3) + ", " + (zoom * squash).toFixed(3) + ")";
     }
 
     // 按舞台实际尺寸计算主板大小，不依赖 aspect-ratio（老移动端不支持）
