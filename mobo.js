@@ -246,9 +246,9 @@
     // 按舞台实际尺寸计算主板大小，不依赖 aspect-ratio（老移动端不支持）
     function layout() {
         var r = stage.getBoundingClientRect();
-        if (!r.width) return;
-        var w = Math.round(Math.min(r.width * 0.94, r.height * 1.55));
-        if (w < 160) w = Math.round(Math.min(320, r.width * 0.94));
+        if (!r.width || !r.height) return; // 视图隐藏时跳过，显示后重新布局
+        var w = Math.round(Math.min(r.width * (isTouch ? 0.76 : 0.88), r.height * (isTouch ? 1.15 : 1.35)));
+        if (w < 150) w = Math.round(Math.min(300, r.width * 0.8));
         world.style.width = w + "px";
         world.style.height = Math.round(w * 0.8) + "px";
         // 拖动灵敏度随舞台尺寸归一：拖满宽度约转 180°
